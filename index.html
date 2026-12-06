@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMA, everyday pieces store demo</title>
+<meta name="description" content="LUMA is a small store for everyday clothing, bags and home pieces. A static storefront demo with a bag, saved items, filters and an Arabic and English switch.">
+<meta name="theme-color" content="#f8f4ed">
+<meta property="og:title" content="LUMA, everyday pieces">
+<meta property="og:description" content="Simple shapes, warm colours, honest fabrics. A store demo built with plain HTML, CSS and JavaScript.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191714'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f8f4ed' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#shop" data-i18n="skip">Skip to the products</a>
+
+<div class="announce">
+  <p data-i18n="announce">Free delivery on orders over 1,500 EGP</p>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open the menu" aria-expanded="false" aria-controls="mobileNav" data-i18n-aria="menuOpen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a class="logo" href="#top">LUMA</a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#shop" data-i18n="navNew">New in</a>
+      <a href="#shop" data-cat-link="clothing" data-i18n="navClothing">Clothing</a>
+      <a href="#shop" data-cat-link="bags" data-i18n="navBags">Bags</a>
+      <a href="#shop" data-cat-link="accessories" data-i18n="navAccessories">Accessories</a>
+      <a href="#shop" data-cat-link="home" data-i18n="navHome">Home</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchBar" data-i18n-aria="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      </button>
+      <button class="icon-btn" id="wishBtn" aria-label="Saved items" data-i18n-aria="saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z"/></svg>
+        <span class="count" id="wishCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" aria-label="Your bag" data-i18n-aria="bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="count" id="cartCount" hidden>0</span>
+      </button>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language">AR</button>
+    </div>
+  </div>
+
+  <div class="search-bar" id="searchBar" hidden>
+    <div class="wrap search-inner">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input type="search" id="searchInput" placeholder="Search pieces" aria-label="Search pieces" data-i18n-placeholder="searchPlaceholder">
+      <button class="icon-btn" id="searchClose" aria-label="Close search" data-i18n-aria="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">Autumn winter 26</p>
+        <h1 data-i18n="heroTitle">Pieces you reach for every day.</h1>
+        <p class="lead" data-i18n="heroText">Simple shapes, warm colours, honest fabrics. We make small runs and keep the price fair, so the things you wear most are the things you spent least on.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#shop" data-i18n="heroCta">Shop new in</a>
+          <a class="btn btn-quiet" href="#edit" data-i18n="heroAlt">The lookbook</a>
+        </div>
+        <ul class="hero-notes">
+          <li data-i18n="heroNote1">Free delivery over 1,500 EGP</li>
+          <li data-i18n="heroNote2">14 days to change your mind</li>
+        </ul>
+      </div>
+
+      <figure class="hero-media">
+        <img src="assets/img/hero.jpg" alt="A model in a cream coat and matching trousers" width="1000" height="1300">
+        <figcaption>
+          <span data-i18n="heroCaption">The winter coat, in wool and camel</span>
+          <span class="hero-price" data-price="4200">4,200 EGP</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap categories" aria-labelledby="catTitle">
+    <div class="section-head">
+      <h2 id="catTitle" data-i18n="catTitle">Shop by category</h2>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card" href="#shop" data-cat-link="clothing">
+        <img src="assets/img/cat-clothing.jpg" alt="A linen shirt sleeve in daylight" width="700" height="875" loading="lazy">
+        <span class="cat-label"><span data-i18n="catClothing">Clothing</span><small data-i18n="catClothingCount">Four pieces</small></span>
+      </a>
+      <a class="cat-card" href="#shop" data-cat-link="bags">
+        <img src="assets/img/cat-bags.jpg" alt="A canvas tote in mustard yellow" width="700" height="875" loading="lazy">
+        <span class="cat-label"><span data-i18n="catBags">Bags</span><small data-i18n="catBagsCount">Three pieces</small></span>
+      </a>
+      <a class="cat-card" href="#shop" data-cat-link="accessories">
+        <img src="assets/img/cat-accessories.jpg" alt="Black sunglasses on a satin cloth" width="700" height="875" loading="lazy">
+        <span class="cat-label"><span data-i18n="catAccessories">Accessories</span><small data-i18n="catAccessoriesCount">Three pieces</small></span>
+      </a>
+      <a class="cat-card" href="#shop" data-cat-link="home">
+        <img src="assets/img/cat-home.jpg" alt="A candle in a glass jar on a wooden tray" width="700" height="875" loading="lazy">
+        <span class="cat-label"><span data-i18n="catHome">Home</span><small data-i18n="catHomeCount">Two pieces</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap shop" id="shop" aria-labelledby="shopTitle">
+    <div class="shop-head">
+      <div>
+        <p class="eyebrow" data-i18n="shopEyebrow">Just landed</p>
+        <h2 id="shopTitle" data-i18n="shopTitle">New in</h2>
+      </div>
+      <div class="shop-tools">
+        <label class="sort-field">
+          <span class="sr-only" data-i18n="sortLabel">Sort by</span>
+          <select id="sortSelect">
+            <option value="new" data-i18n="sortNew">Newest first</option>
+            <option value="price-asc" data-i18n="sortLow">Price, low to high</option>
+            <option value="price-desc" data-i18n="sortHigh">Price, high to low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="chips" id="filterChips" role="group" aria-label="Filter by category">
+      <button class="chip is-active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+      <button class="chip" data-filter="clothing" aria-pressed="false" data-i18n="filterClothing">Clothing</button>
+      <button class="chip" data-filter="bags" aria-pressed="false" data-i18n="filterBags">Bags</button>
+      <button class="chip" data-filter="accessories" aria-pressed="false" data-i18n="filterAccessories">Accessories</button>
+      <button class="chip" data-filter="home" aria-pressed="false" data-i18n="filterHome">Home</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+
+    <div class="empty" id="emptyState" hidden>
+      <p data-i18n="emptyText">Nothing matched that. Try a shorter word, or clear the filters.</p>
+      <button class="btn btn-quiet" id="clearFilters" data-i18n="emptyReset">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="edit" id="edit">
+    <div class="wrap edit-grid">
+      <figure class="edit-media">
+        <img src="assets/img/look-1.jpg" alt="A model in a camel waistcoat and wide trousers" width="900" height="1200" loading="lazy">
+      </figure>
+      <div class="edit-copy">
+        <p class="eyebrow" data-i18n="editEyebrow">The lookbook</p>
+        <h2 data-i18n="editTitle">Warm tones, one wardrobe.</h2>
+        <p data-i18n="editText">Camel over cream, olive over sand. Everything in this edit is meant to sit next to everything else, so getting dressed in the morning takes a minute.</p>
+        <a class="btn btn-quiet" href="#shop" data-i18n="editCta">Shop the edit</a>
+      </div>
+      <figure class="edit-media second">
+        <img src="assets/img/look-2.jpg" alt="A model in a long cream dress" width="900" height="1200" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap story">
+    <div class="story-grid">
+      <figure class="story-media">
+        <img src="assets/img/story.jpg" alt="A rail of white shirts in a small studio" width="1200" height="900" loading="lazy">
+      </figure>
+      <div class="story-copy">
+        <p class="eyebrow" data-i18n="storyEyebrow">Our studio</p>
+        <h2 data-i18n="storyTitle">Cut and sewn in Alexandria.</h2>
+        <p data-i18n="storyText">LUMA started in 2019 with twelve shirts and a rail. We work with two small workshops in Alexandria, order fabric in short runs, and only keep the shapes that sell out twice.</p>
+        <ul class="stats">
+          <li><strong data-i18n="statDelivery">2 to 4 days</strong><span data-i18n="statDeliveryLabel">Delivery inside Egypt</span></li>
+          <li><strong data-i18n="statReturns">14 days</strong><span data-i18n="statReturnsLabel">Free returns</span></li>
+          <li><strong data-i18n="statSupport">10 to 8</strong><span data-i18n="statSupportLabel">Support hours</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="wrap newsletter-inner">
+      <div>
+        <h2 data-i18n="newsTitle">First look, once a month.</h2>
+        <p data-i18n="newsText">New pieces, restocks and the odd discount. No more than one email a month.</p>
+      </div>
+      <form class="news-form" id="newsForm" novalidate>
+        <input type="email" id="newsEmail" placeholder="Your email" aria-label="Your email" data-i18n-placeholder="newsPlaceholder" required>
+        <button class="btn btn-solid" type="submit" data-i18n="newsCta">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="logo">LUMA</p>
+      <p data-i18n="footerBlurb">Everyday clothing, bags and home pieces, made in small runs in Alexandria.</p>
+    </div>
+    <div>
+      <h3 data-i18n="footerShop">Shop</h3>
+      <a href="#shop" data-i18n="navNew">New in</a>
+      <a href="#shop" data-cat-link="clothing" data-i18n="navClothing">Clothing</a>
+      <a href="#shop" data-cat-link="bags" data-i18n="navBags">Bags</a>
+      <a href="#shop" data-cat-link="home" data-i18n="navHome">Home</a>
+    </div>
+    <div>
+      <h3 data-i18n="footerHelp">Help</h3>
+      <a href="#" data-i18n="footerDelivery">Delivery</a>
+      <a href="#" data-i18n="footerReturns">Returns</a>
+      <a href="#" data-i18n="footerSizes">Size guide</a>
+      <a href="#" data-i18n="footerContact">Contact</a>
+    </div>
+    <div>
+      <h3 data-i18n="footerAbout">About</h3>
+      <a href="#" data-i18n="footerStory">Our story</a>
+      <a href="#" data-i18n="footerStockists">Stockists</a>
+      <a href="#" data-i18n="footerInstagram">Instagram</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p data-i18n="footerDemo">LUMA is a demo store. Names, prices and photos are placeholders.</p>
+    <p>&copy; <span id="year">2026</span> LUMA</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <h2 id="cartTitle" data-i18n="cartTitle">Your bag</h2>
+    <button class="icon-btn" data-close aria-label="Close" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cartBody">
+    <ul class="line-list" id="cartItems"></ul>
+    <div class="drawer-empty" id="cartEmpty">
+      <p data-i18n="cartEmpty">Your bag is empty.</p>
+      <button class="btn btn-quiet" data-close data-i18n="cartEmptyCta">Keep shopping</button>
+    </div>
+  </div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="ship-bar">
+      <p id="shipNote" data-i18n="shipNote">Free delivery over 1,500 EGP</p>
+      <div class="bar"><span id="shipFill"></span></div>
+    </div>
+    <div class="totals">
+      <span data-i18n="subtotal">Subtotal</span>
+      <strong id="cartTotal">0 EGP</strong>
+    </div>
+    <p class="small" data-i18n="cartNote">Shipping is calculated at checkout.</p>
+    <button class="btn btn-solid btn-block" id="checkoutBtn" data-i18n="checkout">Checkout</button>
+  </div>
+</aside>
+
+<aside class="drawer" id="wishDrawer" aria-hidden="true" aria-labelledby="wishTitle" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <h2 id="wishTitle" data-i18n="wishTitle">Saved items</h2>
+    <button class="icon-btn" data-close aria-label="Close" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <ul class="line-list" id="wishItems"></ul>
+    <div class="drawer-empty" id="wishEmpty">
+      <p data-i18n="wishEmpty">Nothing saved yet. Tap the heart on a piece to keep it here.</p>
+      <button class="btn btn-quiet" data-close data-i18n="wishEmptyCta">Browse the shop</button>
+    </div>
+  </div>
+</aside>
+
+<div class="modal" id="quickView" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+  <div class="modal-card">
+    <button class="icon-btn modal-close" data-close aria-label="Close" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-media"><img id="qvImage" alt=""></div>
+    <div class="modal-copy">
+      <p class="eyebrow" id="qvCat"></p>
+      <h2 id="qvTitle"></h2>
+      <p class="qv-price" id="qvPrice"></p>
+      <p id="qvText"></p>
+      <div class="qv-sizes" id="qvSizes" hidden>
+        <p class="small" data-i18n="sizeLabel">Size</p>
+        <div class="size-list" id="sizeList" role="group" aria-label="Size"></div>
+      </div>
+      <div class="qv-qty">
+        <span class="small" data-i18n="qtyLabel">Quantity</span>
+        <div class="stepper">
+          <button type="button" id="qvMinus" aria-label="Less" data-i18n-aria="less">-</button>
+          <output id="qvQty">1</output>
+          <button type="button" id="qvPlus" aria-label="More" data-i18n-aria="more">+</button>
+        </div>
+      </div>
+      <button class="btn btn-solid btn-block" id="qvAdd" data-i18n="addToBag">Add to bag</button>
+      <p class="small" data-i18n="qvNote">Free delivery over 1,500 EGP. Returns within 14 days.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile menu" aria-hidden="true">
+  <div class="mobile-head">
+    <span class="logo">LUMA</span>
+    <button class="icon-btn" id="menuClose" aria-label="Close the menu" data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <a href="#shop" data-i18n="navNew">New in</a>
+  <a href="#shop" data-cat-link="clothing" data-i18n="navClothing">Clothing</a>
+  <a href="#shop" data-cat-link="bags" data-i18n="navBags">Bags</a>
+  <a href="#shop" data-cat-link="accessories" data-i18n="navAccessories">Accessories</a>
+  <a href="#shop" data-cat-link="home" data-i18n="navHome">Home</a>
+  <a href="#edit" data-i18n="navLookbook">Lookbook</a>
+  <a href="#shop" data-i18n="navStory">Our story</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
