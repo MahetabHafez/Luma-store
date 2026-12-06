@@ -23,38 +23,12 @@ A storefront for a small clothing and home brand: product grid, filters, search,
 - **Local Storage**: the bag, the saved list and the chosen language.
 - **Fonts**: Fraunces, Inter, Amiri and IBM Plex Sans Arabic, kept in `assets/fonts`.
 
-## 📁 What's inside
-
-```
-luma-store/
-├── index.html
-├── README.md
-└── assets/
-    ├── css/styles.css
-    ├── js/main.js
-    ├── img/     product and section photos
-    └── fonts/   latin and arabic woff2 files
-```
-
-## ▶️ Run it
-
-Open `index.html` in a browser. There is nothing to install.
 
 ## 🌐 Live demo
 
-Add the GitHub Pages link here after publishing, it will look like:
-
 ```
-https://mahetabhafez.github.io/<repo-name>/
+(https://mahetabhafez.github.io/Luma-store/)
 ```
 
-To publish: new repo, upload the folder contents with `index.html` in the root, then Settings > Pages > Deploy from a branch > main > / (root).
 
-## 📝 Notes
-
-- Prices, delivery rules and links are placeholders.
-- Checkout is turned off on purpose, this is a demo store.
-- Photos are from Pexels and free to use.
-- The Arabic copy is written in Egyptian Arabic, so swap it for the client's own words before going live.
-
-Developed by Mahetab Mohamed, electronics and communication engineer.
+Developed by Mahetab Hafez, electronics and communication engineer.
