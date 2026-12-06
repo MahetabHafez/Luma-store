@@ -902,7 +902,6 @@ function revealOnScroll() {
     io.observe(el);
   });
 
-  // the observer can miss things in odd layouts, so show them anyway after a moment
   setTimeout(() => {
     $$('.reveal:not(.is-in)').forEach((el) => el.classList.add('is-in'));
   }, 1200);
