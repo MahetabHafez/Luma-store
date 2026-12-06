@@ -1,5 +1,3 @@
-/* LUMA store demo. Warm paper, ink and one clay accent. */
-
 :root {
   --paper: #f8f4ed;
   --paper-2: #f2ebdf;
@@ -864,7 +862,6 @@ s { color: var(--muted); }
   .hero-media { margin-inline-start: auto; }
 }
 
-/* leave the page still for anyone who asked for that */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *,
