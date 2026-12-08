@@ -1,5 +1,3 @@
-// LUMA store demo. Everything runs in the browser, no backend.
-
 const SHIPPING_FREE_AT = 1500;
 
 const products = [
@@ -219,7 +217,7 @@ const copy = {
     statDeliveryLabel: 'Delivery inside Egypt',
     statReturns: '14 days',
     statReturnsLabel: 'Free returns',
-    statSupport: '10 to 8',
+    statSupport: '8 to 10',
     statSupportLabel: 'Support hours',
     newsTitle: 'First look, once a month.',
     newsText: 'New pieces, restocks and the odd discount. No more than one email a month.',
@@ -330,7 +328,7 @@ const copy = {
     statDeliveryLabel: 'توصيل جوه مصر',
     statReturns: '14 يوم',
     statReturnsLabel: 'استرجاع مجاني',
-    statSupport: '10 لـ 8',
+    statSupport: '8 لـ 10',
     statSupportLabel: 'مواعيد الدعم',
     newsTitle: 'أول ما ينزل، مرة في الشهر.',
     newsText: 'قطع جديدة ورجوع مقاسات وخصم على الآخر. مش أكتر من إيميل في الشهر.',
